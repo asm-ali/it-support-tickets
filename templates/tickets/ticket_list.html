@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Өтінімдер тізімі{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Өтінімдер тізімі</h1>
+  <a class="btn" href="{% url 'ticket_create' %}">+ Жаңа өтінім</a>
+</div>
+
+<div class="tabs">
+  {% for f in filters %}
+    <a class="tab {% if f.active %}active{% endif %}" href="?status={{ f.value }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}">{{ f.label }}<span>{{ f.count }}</span></a>
+  {% endfor %}
+</div>
+
+<form class="search" method="get">
+  <input type="hidden" name="status" value="{{ current_status }}">
+  <input type="text" name="q" value="{{ q }}" placeholder="Тақырып немесе сипаттама бойынша іздеу">
+  <button class="btn" type="submit">Іздеу</button>
+  {% if q %}<a class="btn btn-outline" href="?status={{ current_status }}">Тазалау</a>{% endif %}
+</form>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Тақырып</th><th>Басымдық</th><th>Мәртебе</th><th>Күні</th><th>Әрекеттер</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ticket in tickets %}
+      <tr>
+        <td>#{{ ticket.pk }}</td>
+        <td><a href="{% url 'ticket_detail' ticket.pk %}">{{ ticket.title }}</a></td>
+        <td><span class="badge badge-{{ ticket.priority }}">{{ ticket.get_priority_display }}</span></td>
+        <td><span class="badge badge-{{ ticket.status }}">{{ ticket.get_status_display }}</span></td>
+        <td>{{ ticket.created_at|date:"d.m.Y H:i" }}</td>
+        <td>
+          <a class="btn btn-sm btn-outline" href="{% url 'ticket_detail' ticket.pk %}">Көру</a>
+          <a class="btn btn-sm btn-outline" href="{% url 'ticket_update' ticket.pk %}">Өзгерту</a>
+          <a class="btn btn-sm btn-danger" href="{% url 'ticket_delete' ticket.pk %}">Жою</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="empty">Өтінімдер табылмады.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% load static %}<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}IT-қолдау{% endblock %} · IT-қолдау</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="{% url 'ticket_list' %}">IT<span>-қолдау</span> өтінімдері</a>
+      <nav class="nav">
+        <a href="{% url 'ticket_list' %}">Өтінімдер</a>
+        <a href="{% url 'ticket_create' %}">Жаңа өтінім</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">IT-қолдау өтінімдерін тіркеу жүйесі</footer>
+</body>
+</html>

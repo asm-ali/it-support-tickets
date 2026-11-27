@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Өтінім #{{ ticket.pk }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>#{{ ticket.pk }} · {{ ticket.title }}</h1>
+  <a class="btn btn-outline" href="{% url 'ticket_list' %}">← Тізімге</a>
+</div>
+<div class="card">
+  <dl class="detail-grid">
+    <dt>Мәртебе</dt>
+    <dd><span class="badge badge-{{ ticket.status }}">{{ ticket.get_status_display }}</span></dd>
+    <dt>Басымдық</dt>
+    <dd><span class="badge badge-{{ ticket.priority }}">{{ ticket.get_priority_display }}</span></dd>
+    <dt>Сипаттама</dt>
+    <dd>{{ ticket.description }}</dd>
+    <dt>Құрылған күні</dt>
+    <dd>{{ ticket.created_at|date:"d.m.Y H:i" }}</dd>
+    <dt>Жаңартылған</dt>
+    <dd>{{ ticket.updated_at|date:"d.m.Y H:i" }}</dd>
+  </dl>
+
+  <p class="muted">Мәртебені тез өзгерту:</p>
+  <div class="actions">
+    <form class="inline-form" method="post" action="{% url 'ticket_status' ticket.pk %}">
+      {% csrf_token %}<input type="hidden" name="status" value="new">
+      <button class="btn btn-sm btn-outline" type="submit">Жаңа</button>
+    </form>
+    <form class="inline-form" method="post" action="{% url 'ticket_status' ticket.pk %}">
+      {% csrf_token %}<input type="hidden" name="status" value="in_progress">
+      <button class="btn btn-sm btn-outline" type="submit">Орындалуда</button>
+    </form>
+    <form class="inline-form" method="post" action="{% url 'ticket_status' ticket.pk %}">
+      {% csrf_token %}<input type="hidden" name="status" value="done">
+      <button class="btn btn-sm btn-outline" type="submit">Аяқталды</button>
+    </form>
+  </div>
+  <hr style="border:0;border-top:1px solid var(--st-tropaz);margin:22px 0;">
+  <div class="actions">
+    <a class="btn" href="{% url 'ticket_update' ticket.pk %}">Өзгерту</a>
+    <a class="btn btn-danger" href="{% url 'ticket_delete' ticket.pk %}">Жою</a>
+  </div>
+</div>
+{% endblock %}
